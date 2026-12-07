@@ -1,0 +1,97 @@
+{
+  "projeto": "Dashboard de segurança para estudo",
+  "autor": "Pedro (tank-pedro)",
+  "aviso": "Todos os dados deste arquivo são inventados e servem apenas como exemplo. Não há varreduras reais, clientes reais ou testes não autorizados.",
+  "atualizado_em": "2026-12-07",
+  "resumo": {
+    "total_sites_monitorados": 6,
+    "total_vulnerabilidades": 26,
+    "vulnerabilidades_por_severidade": {
+      "critica": 2,
+      "alta": 5,
+      "media": 8,
+      "baixa": 11
+    }
+  },
+  "sites": [
+    {
+      "id": 1,
+      "site": "loja-exemplo.com.br",
+      "empresa": "Loja Exemplo Ltda.",
+      "status": "Ativo",
+      "ultima_verificacao": "2026-12-05",
+      "vulnerabilidades": [
+        { "id": 1, "titulo": "Cabeçalho de segurança ausente (exemplo)", "severidade": "alta", "data_encontrada": "2026-12-05", "status": "aberta" },
+        { "id": 2, "titulo": "Cookie sem atributo de segurança (exemplo)", "severidade": "media", "data_encontrada": "2026-12-05", "status": "aberta" },
+        { "id": 3, "titulo": "Versão de biblioteca desatualizada (exemplo)", "severidade": "media", "data_encontrada": "2026-12-04", "status": "em_correcao" },
+        { "id": 4, "titulo": "Página de erro com informação excessiva (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-03", "status": "aberta" },
+        { "id": 5, "titulo": "Link sem atributo de segurança (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-03", "status": "aberta" },
+        { "id": 6, "titulo": "Certificado próximo do vencimento (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-02", "status": "aberta" }
+      ]
+    },
+    {
+      "id": 2,
+      "site": "banco-ficticio.com.br",
+      "empresa": "Banco Fictício S.A.",
+      "status": "Crítico",
+      "ultima_verificacao": "2026-12-06",
+      "vulnerabilidades": [
+        { "id": 7, "titulo": "Falha de autenticação simulada (exemplo)", "severidade": "critica", "data_encontrada": "2026-12-06", "status": "aberta" },
+        { "id": 8, "titulo": "Sessão sem expiração adequada (exemplo)", "severidade": "alta", "data_encontrada": "2026-12-06", "status": "aberta" },
+        { "id": 9, "titulo": "Validação de entrada insuficiente (exemplo)", "severidade": "alta", "data_encontrada": "2026-12-05", "status": "em_correcao" },
+        { "id": 10, "titulo": "Cabeçalho de segurança ausente (exemplo)", "severidade": "media", "data_encontrada": "2026-12-05", "status": "aberta" },
+        { "id": 11, "titulo": "Exposição de dados em resposta de exemplo", "severidade": "media", "data_encontrada": "2026-12-04", "status": "aberta" },
+        { "id": 12, "titulo": "Política de senha fraca (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-04", "status": "aberta" },
+        { "id": 13, "titulo": "Mensagem de erro detalhada (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-03", "status": "aberta" }
+      ]
+    },
+    {
+      "id": 3,
+      "site": "portal-noticias-exemplo.com.br",
+      "empresa": "Portal Notícias Exemplo",
+      "status": "Atenção",
+      "ultima_verificacao": "2026-12-04",
+      "vulnerabilidades": [
+        { "id": 14, "titulo": "Script de terceiros sem integridade verificada (exemplo)", "severidade": "alta", "data_encontrada": "2026-12-04", "status": "aberta" },
+        { "id": 15, "titulo": "Formulário sem proteção contra envios repetidos (exemplo)", "severidade": "media", "data_encontrada": "2026-12-04", "status": "aberta" },
+        { "id": 16, "titulo": "Redirecionamento aberto simulado (exemplo)", "severidade": "media", "data_encontrada": "2026-12-03", "status": "em_correcao" },
+        { "id": 17, "titulo": "Imagem com descrição ausente (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-03", "status": "aberta" },
+        { "id": 18, "titulo": "Link externo sem aviso (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-02", "status": "aberta" },
+        { "id": 19, "titulo": "Página sem política de privacidade de exemplo", "severidade": "baixa", "data_encontrada": "2026-12-02", "status": "aberta" }
+      ]
+    },
+    {
+      "id": 4,
+      "site": "clinica-exemplo.com.br",
+      "empresa": "Clínica Exemplo",
+      "status": "Ativo",
+      "ultima_verificacao": "2026-12-03",
+      "vulnerabilidades": [
+        { "id": 20, "titulo": "Formulário de contato sem confirmação (exemplo)", "severidade": "media", "data_encontrada": "2026-12-03", "status": "aberta" },
+        { "id": 21, "titulo": "Certificado com configuração incompleta (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-02", "status": "aberta" },
+        { "id": 22, "titulo": "Página antiga ainda publicada (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-01", "status": "aberta" }
+      ]
+    },
+    {
+      "id": 5,
+      "site": "escola-exemplo.edu.br",
+      "empresa": "Escola Exemplo",
+      "status": "Atenção",
+      "ultima_verificacao": "2026-12-07",
+      "vulnerabilidades": [
+        { "id": 23, "titulo": "Área administrativa sem segundo fator (exemplo)", "severidade": "critica", "data_encontrada": "2026-12-07", "status": "aberta" },
+        { "id": 24, "titulo": "Upload sem validação de tipo (exemplo)", "severidade": "alta", "data_encontrada": "2026-12-06", "status": "em_correcao" },
+        { "id": 25, "titulo": "Página de login sem limite de tentativas (exemplo)", "severidade": "media", "data_encontrada": "2026-12-05", "status": "aberta" },
+        { "id": 26, "titulo": "Rodapé com link quebrado (exemplo)", "severidade": "baixa", "data_encontrada": "2026-12-04", "status": "aberta" }
+      ]
+    },
+    {
+      "id": 6,
+      "site": "restaurante-exemplo.com.br",
+      "empresa": "Restaurante Exemplo",
+      "status": "Ativo",
+      "ultima_verificacao": "2026-12-02",
+      "vulnerabilidades": []
+    }
+  ]
+}
