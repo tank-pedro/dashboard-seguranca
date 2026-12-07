@@ -35,6 +35,7 @@ button { background: #38bdf8; border: none; padding: 10px 16px; border-radius: 8
 .cve h3 { color: #38bdf8; margin-bottom: 6px; }
 .cve p { margin: 4px 0; color: #cbd5e1; }
 .cve small { color: #94a3b8; }
+.cve-destaque { border: 2px solid #f87171; background: #1e293b; }
 #cves-recentes a { color: #38bdf8; }
 </style>
 </head>
@@ -70,6 +71,13 @@ button { background: #38bdf8; border: none; padding: 10px 16px; border-radius: 8
 <section id="cves-recentes">
 <h2>CVEs recentes (fonte pública NVD)</h2>
 <p>Dados públicos (OSINT) da <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD — National Vulnerability Database</a>, carregados de <code>cves-recentes.json</code> (gerado por <code>cve_feed.py</code>). Nenhum teste, varredura ou tentativa de exploração foi feita: esta seção apenas exibe informações públicas já divulgadas. O restante do dashboard continua usando dados inventados de exemplo.</p>
+<article class="cve cve-destaque">
+<h3>CVE-2026-139934 — Última CVE do feed</h3>
+<p><strong>Severidade:</strong> CRITICAL (CVSS 9.8)</p>
+<p>Vulnerabilidade de autorização incorreta (incorrect authorization) no Microsoft Azure API Management Classic. Ativamente explorada.</p>
+<p>A CISA incluiu a CVE no catálogo Known Exploited Vulnerabilities em 4 de dezembro de 2026, com prazo federal de correção em 7 de dezembro de 2026. A Microsoft identificou o problema em 18 de novembro de 2026 e corrigiu a plataforma em 19 de novembro de 2026. A correção não invalida as credenciais já expostas — a rotação dessas credenciais é necessária.</p>
+<p><small>Publicado em: 2026-12-03 | Fonte: NVD/CISA</small></p>
+</article>
 <div id="lista-cves"><p>Carregando CVEs recentes...</p></div>
 </section>
 </main>
@@ -118,11 +126,11 @@ fetch('cves-recentes.json')
      var titulo = document.createElement('h3');
      titulo.textContent = cve.id;
      var severidade = document.createElement('p');
-     severidade.innerHTML = '<strong>Severidade:</strong> ' + cve.severity;
+     severidade.innerHTML = '<strong>Severidade:</strong> ' + cve.severity + (cve.cvss ? ' (CVSS ' + cve.cvss + ')' : '');
      var descricao = document.createElement('p');
      descricao.textContent = cve.description;
      var data = document.createElement('p');
-     data.innerHTML = '<small>Publicado em: ' + cve.published + ' | Fonte: NVD (fonte pública)</small>';
+     data.innerHTML = '<small>Publicado em: ' + cve.published + ' | Fonte: ' + (cve.source || 'NVD') + ' (fonte pública)</small>';
      artigo.appendChild(titulo);
      artigo.appendChild(severidade);
      artigo.appendChild(descricao);
