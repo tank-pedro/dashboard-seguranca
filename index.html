@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Segurança — Estudo</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #0f172a; color: #e2e8f0; }
+header { background: #1e293b; padding: 24px; border-bottom: 3px solid #38bdf8; }
+header h1 { font-size: 28px; }
+header p { color: #94a3b8; margin-top: 6px; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.aviso { background: #fef3c7; color: #92400e; padding: 14px; border-radius: 8px; margin-bottom: 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.card { background: #1e293b; border-radius: 12px; padding: 20px; text-align: center; }
+.card h2 { font-size: 14px; color: #94a3b8; text-transform: uppercase; }
+.card p { font-size: 36px; font-weight: bold; margin-top: 8px; }
+.critica p { color: #f87171; } .alta p { color: #fb923c; } .media p { color: #facc15; } .baixa p { color: #4ade80; } .total p { color: #38bdf8; }
+section { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+section h2 { margin-bottom: 16px; }
+.barra { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.barra span:first-child { width: 90px; }
+.trilho { flex: 1; background: #334155; height: 22px; border-radius: 6px; overflow: hidden; }
+.preenchimento { height: 100%; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
+th { color: #94a3b8; text-transform: uppercase; font-size: 13px; }
+.status { padding: 4px 10px; border-radius: 20px; font-size: 13px; }
+.ativo { background: #14532d; color: #4ade80; } .atencao { background: #713f12; color: #facc15; } .critico { background: #7f1d1d; color: #f87171; }
+footer { text-align: center; color: #94a3b8; padding: 20px; font-size: 14px; }
+button { background: #38bdf8; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+#detalhe { margin-top: 12px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+<header>
+<h1>🛡️ Dashboard de Segurança</h1>
+<p>Monitoramento de sites e empresas — projeto de estudo de Pedro (tank-pedro)</p>
+</header>
+<main>
+<div class="aviso"><strong>Aviso:</strong> todos os dados desta página são inventados e servem apenas como exemplo. Não há varreduras reais, clientes reais ou testes não autorizados.</div>
+<div class="cards">
+<div class="card total"><h2>Total de sites monitorados</h2><p id="total-sites">6</p></div>
+<div class="card critica"><h2>Crítica</h2><p>2</p></div>
+<div class="card alta"><h2>Alta</h2><p>5</p></div>
+<div class="card media"><h2>Média</h2><p>8</p></div>
+<div class="card baixa"><h2>Baixa</h2><p>11</p></div>
+<div class="card total"><h2>Total de vulnerabilidades</h2><p>26</p></div>
+</div>
+<section>
+<h2>Vulnerabilidades por severidade</h2>
+<div id="grafico"></div>
+<p>Última atualização dos dados de exemplo: 07/12/2026.</p>
+</section>
+<section>
+<h2>Sites monitorados (exemplos inventados)</h2>
+<table>
+<thead><tr><th>Site</th><th>Empresa</th><th>Status</th><th>Crítica</th><th>Alta</th><th>Média</th><th>Baixa</th><th>Última verificação</th></tr></thead>
+<tbody id="tabela-sites"></tbody>
+</table>
+<button onclick="mostrarResumo()">Ver resumo</button>
+<p id="detalhe"></p>
+</section>
+</main>
+<footer>Dashboard de segurança para estudo — dados inventados — dezembro de 2026.</footer>
+<script>
+const dados = [
+ { site: 'loja-exemplo.com.br', empresa: 'Loja Exemplo Ltda.', status: 'Ativo', critica: 0, alta: 1, media: 2, baixa: 3, data: '05/12/2026' },
+ { site: 'banco-ficticio.com.br', empresa: 'Banco Fictício S.A.', status: 'Crítico', critica: 1, alta: 2, media: 2, baixa: 2, data: '06/12/2026' },
+ { site: 'portal-noticias-exemplo.com.br', empresa: 'Portal Notícias Exemplo', status: 'Atenção', critica: 0, alta: 1, media: 2, baixa: 3, data: '04/12/2026' },
+ { site: 'clinica-exemplo.com.br', empresa: 'Clínica Exemplo', status: 'Ativo', critica: 0, alta: 0, media: 1, baixa: 2, data: '03/12/2026' },
+ { site: 'escola-exemplo.edu.br', empresa: 'Escola Exemplo', status: 'Atenção', critica: 1, alta: 1, media: 1, baixa: 1, data: '07/12/2026' },
+ { site: 'restaurante-exemplo.com.br', empresa: 'Restaurante Exemplo', status: 'Ativo', critica: 0, alta: 0, media: 0, baixa: 0, data: '02/12/2026' }
+];
+const severidades = [
+ { nome: 'Crítica', valor: 2, cor: '#f87171' },
+ { nome: 'Alta', valor: 5, cor: '#fb923c' },
+ { nome: 'Média', valor: 8, cor: '#facc15' },
+ { nome: 'Baixa', valor: 11, cor: '#4ade80' }
+];
+const grafico = document.getElementById('grafico');
+severidades.forEach(function(item) {
+ const linha = document.createElement('div');
+ linha.className = 'barra';
+ linha.innerHTML = '<span>' + item.nome + '</span><div class="trilho"><div class="preenchimento" style="width:' + (item.valor * 8) + '%;background:' + item.cor + '"></div></div><strong>' + item.valor + '</strong>';
+ grafico.appendChild(linha);
+});
+const corpo = document.getElementById('tabela-sites');
+dados.forEach(function(site) {
+ const classe = site.status === 'Ativo' ? 'ativo' : (site.status === 'Crítico' ? 'critico' : 'atencao');
+ const linha = document.createElement('tr');
+ linha.innerHTML = '<td>' + site.site + '</td><td>' + site.empresa + '</td><td><span class="status ' + classe + '">' + site.status + '</span></td><td>' + site.critica + '</td><td>' + site.alta + '</td><td>' + site.media + '</td><td>' + site.baixa + '</td><td>' + site.data + '</td>';
+ corpo.appendChild(linha);
+});
+function mostrarResumo() {
+ document.getElementById('detalhe').textContent = 'Resumo de exemplo: 6 sites monitorados, 26 vulnerabilidades no total — 2 críticas, 5 altas, 8 médias e 11 baixas. O site com mais atenção é o banco-ficticio.com.br, com 1 vulnerabilidade crítica inventada.';
+}
+</script>
+</body>
+</html>
