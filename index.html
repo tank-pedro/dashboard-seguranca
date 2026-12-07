@@ -31,6 +31,11 @@ th { color: #94a3b8; text-transform: uppercase; font-size: 13px; }
 footer { text-align: center; color: #94a3b8; padding: 20px; font-size: 14px; }
 button { background: #38bdf8; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
 #detalhe { margin-top: 12px; color: #cbd5e1; }
+.cve { border: 1px solid #334155; border-radius: 8px; padding: 14px; margin: 12px 0; }
+.cve h3 { color: #38bdf8; margin-bottom: 6px; }
+.cve p { margin: 4px 0; color: #cbd5e1; }
+.cve small { color: #94a3b8; }
+#cves-recentes a { color: #38bdf8; }
 </style>
 </head>
 <body>
@@ -61,6 +66,11 @@ button { background: #38bdf8; border: none; padding: 10px 16px; border-radius: 8
 </table>
 <button onclick="mostrarResumo()">Ver resumo</button>
 <p id="detalhe"></p>
+</section>
+<section id="cves-recentes">
+<h2>CVEs recentes (fonte pública NVD)</h2>
+<p>Dados públicos (OSINT) da <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD — National Vulnerability Database</a>, carregados de <code>cves-recentes.json</code> (gerado por <code>cve_feed.py</code>). Nenhum teste, varredura ou tentativa de exploração foi feita: esta seção apenas exibe informações públicas já divulgadas. O restante do dashboard continua usando dados inventados de exemplo.</p>
+<div id="lista-cves"><p>Carregando CVEs recentes...</p></div>
 </section>
 </main>
 <footer>Dashboard de segurança para estudo — dados inventados — dezembro de 2026.</footer>
@@ -96,6 +106,33 @@ dados.forEach(function(site) {
 function mostrarResumo() {
  document.getElementById('detalhe').textContent = 'Resumo de exemplo: 6 sites monitorados, 26 vulnerabilidades no total — 2 críticas, 5 altas, 8 médias e 11 baixas. O site com mais atenção é o banco-ficticio.com.br, com 1 vulnerabilidade crítica inventada.';
 }
+// CVEs recentes: carrega o arquivo público gerado por cve_feed.py
+fetch('cves-recentes.json')
+ .then(function(resposta) { return resposta.json(); })
+ .then(function(cves) {
+   var lista = document.getElementById('lista-cves');
+   lista.innerHTML = '';
+   cves.forEach(function(cve) {
+     var artigo = document.createElement('article');
+     artigo.className = 'cve';
+     var titulo = document.createElement('h3');
+     titulo.textContent = cve.id;
+     var severidade = document.createElement('p');
+     severidade.innerHTML = '<strong>Severidade:</strong> ' + cve.severity;
+     var descricao = document.createElement('p');
+     descricao.textContent = cve.description;
+     var data = document.createElement('p');
+     data.innerHTML = '<small>Publicado em: ' + cve.published + ' | Fonte: NVD (fonte pública)</small>';
+     artigo.appendChild(titulo);
+     artigo.appendChild(severidade);
+     artigo.appendChild(descricao);
+     artigo.appendChild(data);
+     lista.appendChild(artigo);
+   });
+ })
+ .catch(function() {
+   document.getElementById('lista-cves').textContent = 'Não foi possível carregar as CVEs recentes no momento.';
+ });
 </script>
 </body>
 </html>
