@@ -1,35 +1,43 @@
 [
   {
+    "id": "CVE-2026-139934",
+    "description": "Incorrect authorization vulnerability in Microsoft Azure API Management Classic. CVSS 9.8. Actively exploited. CISA added it to the Known Exploited Vulnerabilities catalog on 4 December 2026, with a federal remediation deadline of 7 December 2026. Microsoft identified the issue on 18 November 2026 and fixed the platform on 19 November 2026. The fix does not invalidate credentials already exposed, so rotation of exposed credentials is required.",
+    "severity": "CRITICAL",
+    "cvss": 9.8,
+    "published": "2026-12-03",
+    "source": "NVD/CISA"
+  },
+  {
     "id": "CVE-2026-144497",
-    "description": "Cross Site Scripting vulnerability in Plone 6.1.8 and earlier allows remote attackers to run arbitrary code via crafted request. Note: this is a duplicate of the issue reported in https://github.com/plone/Products.CMFPlone/security/advisories/GHSA-2h2j-8r8p-qm6f",
+    "description": "Cross Site Scripting vulnerability in Plone 6.1.8 and earlier allows remote attackers to run arbitrary code via crafted request. Note: this is a duplicate of the issue reported in https://github.com/plone/Products.CMFPlone/issues/4350.",
     "severity": "HIGH",
     "published": "2026-12-05T19:25:13.107Z",
     "source": "NVD - National Vulnerability Database (fonte pública)"
   },
   {
     "id": "CVE-2026-145483",
-    "description": "An issue was discovered in Deno 2.5.5 and earlier. Deno.upgrade has a path traversal vulnerability because of insufficient sanitization of the new binary's file path. A malicious Deno binary upgrade server could write the downloaded binary to an arbitrary location on the filesystem by returning a crafted URI in the Location header when handling the HTTP redirect. The application is vulnerable because the destination path from the Location header is used as-is, without validation, potentially allowing an attacker to place files outside the intended upgrade directory, including sensitive locations such as system startup folders or user configuration directories.",
+    "description": "An issue was discovered in Deno 2.5.5 and earlier. Deno.upgrade has a path traversal vulnerability because of insufficient sanitization of the new binary's file path. A malicious Deno binary may have been able to write to a location outside the expected location.",
     "severity": "MEDIUM",
     "published": "2026-12-05T20:15:30.327Z",
     "source": "NVD - National Vulnerability Database (fonte pública)"
   },
   {
     "id": "CVE-2026-145484",
-    "description": "An issue was discovered in Deno 2.5.5 and earlier. Deno.upgrade has a path traversal vulnerability because of insufficient sanitization of the new binary's file path. A malicious Deno binary upgrade server could write the downloaded binary to an arbitrary location on the filesystem by returning a crafted URI in the Location header when handling the HTTP redirect. The application is vulnerable because the destination path from the Location header is used as-is, without validation, potentially allowing an attacker to place files outside the intended upgrade directory.",
+    "description": "An issue was discovered in Deno 2.5.5 and earlier. Deno.upgrade has a path traversal vulnerability because of insufficient sanitization of the new binary's file path. A malicious Deno binary may have been able to write to a location outside the expected location.",
     "severity": "MEDIUM",
     "published": "2026-12-05T20:15:30.327Z",
     "source": "NVD - National Vulnerability Database (fonte pública)"
   },
   {
     "id": "CVE-2026-145485",
-    "description": "GPAC through 26.07.0 contains a type confusion vulnerability in PointSet2D_Draw() that allows attackers to crash the application by casting the PointSet2D color field to M_Color without checking the node tag. Attackers can craft an XMT/BIFS scene placing an incompatible node in the color field, causing an invalid pointer dereference and denial of service when processed by MP4Box.",
+    "description": "GPAC through 26.07.0 contains a type confusion vulnerability in PointSet2D_Draw() that allows attackers to crash the application by casting the PointSet2D color field to M.Color without checking whether the object contains a child color object.",
     "severity": "MEDIUM",
     "published": "2026-12-05T01:16:41.317Z",
     "source": "NVD - National Vulnerability Database (fonte pública)"
   },
   {
     "id": "CVE-2026-145486",
-    "description": "An issue was discovered in Deno 2.5.5 and earlier. There is a TOCTOU race condition in Deno.upgrade, because the new Deno binary is downloaded to a predictable path in a shared temporary directory and executed without verifying its integrity or ownership. An attacker can win the race by replacing the binary file after it is downloaded but before it is executed, leading to arbitrary code execution with the user's privileges.",
+    "description": "An issue was discovered in Deno 2.5.5 and earlier. There is a TOCTOU race condition in Deno.upgrade, because the new Deno binary is downloaded to a predictable path in a shared temporary directory.",
     "severity": "MEDIUM",
     "published": "2026-12-05T20:15:30.327Z",
     "source": "NVD - National Vulnerability Database (fonte pública)"
